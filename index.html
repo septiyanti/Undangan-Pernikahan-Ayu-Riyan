@@ -986,12 +986,255 @@ img[src="assets/footer-batik.webp"] {
     transform: translateY(2px);
   }
 }
-/* POSISI ASSALAMUALAIKUM KHUSUS HP */
+
+/* =========================================
+   RESPONSIVE DESIGN KHUSUS HP
+========================================= */
+
 @media (max-width: 600px) {
+
+  /* UKURAN HALAMAN */
+  .page {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .section {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+
+  /* ASSALAMUALAIKUM */
   .section.intro-section {
+    margin-top: -25px;
+    padding: 10px 18px 12px !important;
+  }
+
+  .intro-section .intro-content {
+    transform: none;
+    max-width: 100%;
+  }
+
+  .intro-section .section-title {
+    font-size: clamp(23px, 6.5vw, 26px);
+  }
+
+  .intro-section .section-copy {
+    max-width: 90%;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .intro-section .floral.left {
+    left: 8px;
+    top: -15px;
+    width: clamp(65px, 22vw, 100px);
+  }
+
+  .intro-section .floral.right {
+    right: 5px;
+    bottom: 55px;
+    width: clamp(65px, 22vw, 100px);
+  }
+
+  .intro-section .divider-art {
+    margin-top: 30px;
+  }
+
+
+  /* FOTO PENGANTIN WANITA */
+  .person img {
+    width: 95%;
+    max-width: 340px;
+    height: auto;
+  }
+
+  .person:first-child h3 {
     margin-top: -30px;
   }
+
+
+  /* FOTO PENGANTIN PRIA */
+  .person img.groom-photo {
+    scale: 1.1;
+    translate: 0 0;
+  }
+
+  .person:last-child h3 {
+    margin-top: 0;
+  }
+
+  .person h3 {
+    font-size: clamp(27px, 7.5vw, 36px);
+  }
+
+  .person p {
+    max-width: 95%;
+    line-height: 1.5;
+  }
+
+
+  /* SIMBOL & */
+  .ampersand {
+    margin: 15px auto;
+  }
+
+
+  /* COUNTDOWN */
+  .countdown {
+    gap: 10px;
+  }
+
+  .time-box {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .time-box strong {
+    font-size: clamp(27px, 8vw, 36px);
+  }
+
+
+  /* KALENDER PERNIKAHAN */
+  .calendar-art {
+    width: 100%;
+    margin: 0 auto -15px;
+  }
+
+
+  /* AKAD DAN RESEPSI */
+  .event-card {
+    width: 92%;
+    padding: 28px 24px;
+    min-height: 190px;
+  }
+
+  .event-card h3 {
+    font-size: clamp(32px, 9vw, 42px);
+  }
+
+  .event-card p {
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+
+  /* OUR LOVE STORY */
+  .story-card {
+    padding: 35px 28px;
+  }
+
+  .story-card.long {
+    padding: 40px 30px;
+  }
+
+  .story-card p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+
+  /* OUR GALLERY */
+  .gallery-title-wrap .section-title {
+    margin-top: -25px;
+  }
+
+  .gallery-grid {
+    gap: 6px;
+  }
+
+  .gallery-grid .gallery-item {
+    min-width: 0;
+  }
+
+  .gallery-item img {
+    width: 100%;
+    height: clamp(100px, 34vw, 150px);
+  }
+
+
+  /* WEDDING GIFT */
+  .gift-frame {
+    padding: 35px 25px;
+  }
+
+  .gift-section .floral.right {
+    width: 80px;
+    right: -5px;
+    bottom: 10px;
+  }
+
+
+  /* KIRIM UCAPAN */
+  .wishbook {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .wish .who,
+  .wish .txt {
+    overflow-wrap: anywhere;
+  }
+
+
+  /* TOMBOL SCROLL DAN MUSIK */
+  .scroll-hint {
+    left: 10px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
+  .music-control {
+    right: 10px;
+    bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .music-control button {
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+
 }
+
+
+/* =========================================
+   PENYESUAIAN HP BERLAYAR KECIL
+========================================= */
+
+@media (max-width: 360px) {
+
+  .section.intro-section {
+    margin-top: 0;
+  }
+
+  .intro-section .floral {
+    max-width: 65px;
+  }
+
+  .event-card {
+    width: 96%;
+    padding: 28px 20px;
+  }
+
+  .story-card {
+    padding: 32px 24px;
+  }
+
+  .story-card.long {
+    padding: 38px 24px;
+  }
+
+  .scroll-hint,
+  .music-control button {
+    font-size: 9px;
+    padding: 10px;
+  }
+
+}
+
   </style>
 
   <script>document.documentElement.classList.add('js');</script>
