@@ -947,10 +947,40 @@ img[src="assets/footer-batik.webp"] {
   cursor: default;
 }
 
-    /* POSISI ASSALAMUALAIKUM KHUSUS HP */
-@media (max-width: 600px) {
-  .section.intro-section {
-    margin-top: -60px;
+/* PETUNJUK SCROLL OPENING */
+.scroll-hint {
+  position: fixed;
+  bottom: 85px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 10px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: rgba(255, 247, 233, 0.90);
+  color: var(--wine);
+  font: 11px var(--sans);
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+}
+
+.scroll-arrow {
+  font-size: 26px;
+  line-height: 0.8;
+  animation: scrollBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
   }
 }
   </style>
@@ -973,6 +1003,10 @@ img[src="assets/footer-batik.webp"] {
   </section>
 
   <main class="page" id="invitePage" hidden>
+    <button class="scroll-hint" id="scrollHint" type="button">
+  <span>Scroll ke bawah</span>
+  <span class="scroll-arrow">⌄</span>
+</button>
     <section class="opening-video-wrap" aria-label="Video pembuka">
       <video class="opening-video" id="openingVideo" muted playsinline loop preload="metadata" poster="assets/opening-poster.jpg">
         <source src="assets/opening-video.mp4" type="video/mp4">
@@ -1893,5 +1927,19 @@ if ('IntersectionObserver' in window) {
 
   </script>
 
+<script>
+  const scrollHint = document.getElementById("scrollHint");
+
+  window.addEventListener("scroll", () => {
+    scrollHint.hidden = window.scrollY > 80;
+  }, { passive: true });
+
+  scrollHint.addEventListener("click", () => {
+    document.querySelector(".hero").scrollIntoView({
+      behavior: "smooth",
+      block: "start"
+    });
+  });
+</script>
 </body>
 </html>
