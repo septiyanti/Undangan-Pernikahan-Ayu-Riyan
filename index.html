@@ -1300,17 +1300,21 @@ img[src="assets/footer-batik.webp"] {
 
 }
 
-/* PENYESUAIAN FOTO PENGANTIN DI HP */
+/* FIX FOTO PENGANTIN IPHONE DAN ANDROID */
 @media (max-width: 600px) {
 
   .couple-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
     width: 100%;
     justify-items: center;
+    text-align: center;
   }
 
   .couple-grid .person {
     width: 100%;
     max-width: 340px;
+    min-width: 0;
     margin: 0 auto;
     text-align: center;
   }
@@ -1330,9 +1334,36 @@ img[src="assets/footer-batik.webp"] {
     width: 100%;
     max-width: 340px;
     margin: 0 auto;
-    scale: 1.35;
-    translate: 0 0;
+
+    scale: none;
+    translate: none;
+
+    --groom-scale: 1.35;
+    --groom-x: 5%;
+
+    transform: translateX(var(--groom-x))
+               scale(var(--groom-scale));
+
     transform-origin: center center;
+
+    animation: groomFloatMobile 5s ease-in-out infinite;
+  }
+
+}
+
+/* ANIMASI KHUSUS FOTO PENGANTIN PRIA */
+@keyframes groomFloatMobile {
+
+  0%, 100% {
+    transform: translateX(var(--groom-x))
+               translateY(0)
+               scale(var(--groom-scale));
+  }
+
+  50% {
+    transform: translateX(var(--groom-x))
+               translateY(-6px)
+               scale(var(--groom-scale));
   }
 
 }
