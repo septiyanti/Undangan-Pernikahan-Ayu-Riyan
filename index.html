@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="format-detection" content="telephone=no">
   <meta name="theme-color" content="#fbf1df">
   <meta name="description" content="Undangan pernikahan Wahyuningsih dan Riyanto. Dengan penuh kebahagiaan kami mengundang Anda untuk hadir.">
   <meta property="og:title" content="The Wedding of Ayu & Riyan">
@@ -1243,8 +1244,20 @@ img[src="assets/footer-batik.webp"] {
 /* POSISI SAVE THE DATE KHUSUS HP */
 @media (max-width: 600px) {
   .section.save-date {
-    margin-top: 60px;
+    margin-top: 100px;
   }
+}
+/* MENCEGAH NOMOR REKENING BERUBAH WARNA DI IPHONE */
+.bank-number,
+.bank-number a,
+.bank-number a[x-apple-data-detectors],
+.bank-number a[href^="tel:"] {
+  color: var(--wine) !important;
+  text-decoration: none !important;
+  font: inherit;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: .08em;
 }
   </style>
 
