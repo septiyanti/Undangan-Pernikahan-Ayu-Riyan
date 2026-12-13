@@ -214,7 +214,7 @@
   margin: 0 0 5px;
   color: var(--wine);
   font: clamp(38px, 9vw, 50px)/1 var(--script);
-  font-weight: 200;
+  font-weight: 400;
 }
     .section-kicker { margin: 0 0 18px; color: #9a7745; font: 10px var(--sans); letter-spacing: .22em; text-transform: uppercase; }
     
@@ -895,6 +895,58 @@ img[src="assets/footer-batik.webp"] {
   font: 11px var(--sans);
 }
 
+
+/* LOGIN ADMIN FIREBASE */
+.admbox input {
+  width: 100%;
+  max-width: 260px;
+  margin: 4px auto;
+  padding: 9px 12px;
+  font-size: 11px;
+}
+
+/* PAGINATION UCAPAN */
+.wish-pagination {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.wish-pagination .page-summary {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: 10px var(--sans);
+}
+
+.wish-pagination .page-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.wishbook .wish-pagination button {
+  width: auto;
+  min-width: 32px;
+  padding: 8px 10px;
+  border: 1px solid var(--wine);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--wine);
+  font: 11px var(--sans);
+}
+
+.wishbook .wish-pagination button[aria-current="page"],
+.wishbook .wish-pagination button:not(:disabled):hover {
+  background: var(--wine);
+  color: #fff8ed;
+}
+
+.wishbook .wish-pagination button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
   </style>
 
   <script>document.documentElement.classList.add('js');</script>
@@ -1112,10 +1164,19 @@ img[src="assets/footer-batik.webp"] {
         </section>
         <div class="adm">
           <a id="al" href="javascript:void(0)">Admin</a>
-          <div class="admbox" id="ab">
-            <input id="ap" type="password" inputmode="numeric" placeholder="Kata sandi" autocomplete="off">
-            <button id="ag" type="button">Masuk</button>
-          </div>
+          
+<div class="admbox" id="ab">
+  <input id="ae" type="email"
+         placeholder="Email admin"
+         autocomplete="username">
+
+  <input id="ap" type="password"
+         placeholder="Kata sandi"
+         autocomplete="current-password">
+
+  <button id="ag" type="button">Masuk</button>
+</div>
+
           <div class="msg" id="am" style="text-align:center"></div>
         </div>
       </main>
@@ -1288,323 +1349,543 @@ if ('IntersectionObserver' in window) {
     // Guestbook UI adapted from the supplied code.
     // Vercel static hosting does not provide Canva's private window.dataSdk, so this
     // preview adapter uses localStorage. Messages are local to this browser only.
-    (function installLocalGuestbookSdk() {
-      const KEY = 'wedding-wishes-preview-v1';
-      const read = () => {
-        try { return JSON.parse(localStorage.getItem(KEY) || '[]'); }
-        catch { return []; }
-      };
-      const write = rows => localStorage.setItem(KEY, JSON.stringify(rows));
-      window.dataSdk = {
-        onDataChanged: null,
-        async init({ onDataChanged }) {
-          this.onDataChanged = onDataChanged;
-          onDataChanged(read());
-          return { isOk: true };
-        },
-        async create(record) {
-          const rows = read();
-          const id = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2);
-          rows.push({ ...record, __backendId: id });
-          write(rows);
-          this.onDataChanged?.(read());
-          return { isOk: true };
-        },
-        async delete(record) {
-          write(read().filter(row => row.__backendId !== record.__backendId));
-          this.onDataChanged?.(read());
-          return { isOk: true };
-        }
-      };
-    })();
-
-    const feed = document.getElementById('feed');
-    const empty = document.getElementById('empty');
-    const cnt = document.getElementById('c');
-    const els = new Map(), recs = new Map();
-    let first = true, total = 0;
-    const fmt = iso => {
-      const d = new Date(iso);
-      return isNaN(d) ? '' : d.toLocaleString('id-ID', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
-    };
-    function makeWish(r) {
-      const li = document.createElement('li'); li.className = 'wish';
-      const a = document.createElement('div'); a.className = 'who'; a.textContent = r.name;
-      const b = document.createElement('div'); b.className = 'txt'; b.textContent = r.message;
-      const c = document.createElement('div'); c.className = 'when'; c.textContent = fmt(r.created_at);
-      const d = document.createElement('button'); d.type = 'button'; d.className = 'del'; d.textContent = 'Hapus';
-      d.addEventListener('click', async () => {
-        if (!d.dataset.sure) {
-          d.dataset.sure = '1'; d.textContent = 'Yakin?';
-          setTimeout(() => { delete d.dataset.sure; d.textContent = 'Hapus'; }, 3000);
-          return;
-        }
-        d.disabled = true; d.textContent = '...';
-        const rec = recs.get(r.__backendId) || r;
-        const result = await window.dataSdk.delete(rec);
-        if (!result.isOk) { d.disabled = false; d.textContent = 'Hapus'; showWishMsg('Gagal menghapus, coba lagi.'); }
-      });
-      li.append(a, b, c, d);
-      return li;
-    }
     
-// PENGATURAN PAGINATION UCAPAN
+  </script>
 
-const WISH_PAGE_SIZE = 5;
+  <!-- FIREBASE GUESTBOOK -->
+  <script type="module">
 
-let wishRows = [];
-let wishPage = 1;
+    import { initializeApp } from
+      "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
 
-const wishPagination = document.getElementById('wishPagination');
-const wishPageSummary = document.getElementById('wishPageSummary');
-const wishPageButtons = document.getElementById('wishPageButtons');
+    import {
+      getFirestore,
+      collection,
+      addDoc,
+      deleteDoc,
+      doc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from
+      "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
-function renderWishPagination() {
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      onAuthStateChanged,
+      signOut
+    } from
+      "https://www.gstatic.com/firebasejs/13.5.0/firebase-auth.js";
 
-  const pageCount = Math.max(
-    1, Math.ceil(total / WISH_PAGE_SIZE)
-  );
 
-  wishPagination.hidden = pageCount <= 1;
+    /* KONFIGURASI FIREBASE */
 
-  wishPageSummary.textContent = total
-    ? `Menampilkan ${(wishPage - 1) * WISH_PAGE_SIZE + 1}–${Math.min(wishPage * WISH_PAGE_SIZE, total)} dari ${total} ucapan`
-    : '';
+    const firebaseConfig = {
+      apiKey: "AIzaSyAEtUR_WlYbsfyCUNmHtPS0TOtiyJj1A3E",
+      authDomain: "wedding-invitation-89c5d.firebaseapp.com",
+      projectId: "wedding-invitation-89c5d",
+      storageBucket: "wedding-invitation-89c5d.firebasestorage.app",
+      messagingSenderId: "328624462397",
+      appId: "1:328624462397:web:1d57aae9e0c6bbb89fa854"
+    };
 
-  wishPageButtons.replaceChildren();
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const auth = getAuth(app);
 
-  if (pageCount <= 1) return;
+    const ADMIN_UID = "QdgrC67c2eY8I4PZU95ptrQZYly2";
 
-  function addPageButton(label, page, disabled, current = false) {
+    const wishesRef = collection(db, "wishes");
 
-    const button = document.createElement('button');
 
-    button.type = 'button';
-    button.textContent = label;
-    button.disabled = disabled;
+    /* PENGATURAN UCAPAN */
 
-    if (current) {
-      button.setAttribute('aria-current', 'page');
+    const WISH_PAGE_SIZE = 10;
+
+    let wishRows = [];
+    let wishPage = 1;
+    let isAdmin = false;
+
+    const feed = document.getElementById("feed");
+    const empty = document.getElementById("empty");
+    const cnt = document.getElementById("c");
+    const wishMsg = document.getElementById("msg");
+    const wrap = document.querySelector(".wishbook");
+
+    function showWishMsg(message, ok = false) {
+      wishMsg.textContent = message;
+      wishMsg.className = "msg" + (ok ? " ok" : "");
     }
 
-    button.addEventListener('click', () => {
 
-      wishPage = page;
-      renderWishPage(true);
+    /* MEMBUAT PAGINATION */
 
-      document.querySelector('.wishbook-feed .feedhead')
-        .scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+    let pagination = document.getElementById("wishPagination");
+
+    if (!pagination) {
+      pagination = document.createElement("nav");
+      pagination.id = "wishPagination";
+      pagination.className = "wish-pagination";
+      pagination.setAttribute("aria-label", "Halaman ucapan");
+
+      pagination.innerHTML = `
+        <p class="page-summary" id="wishPageSummary"></p>
+        <div class="page-buttons" id="wishPageButtons"></div>
+      `;
+
+      empty.after(pagination);
+    }
+
+    const pageSummary =
+      document.getElementById("wishPageSummary");
+
+    const pageButtons =
+      document.getElementById("wishPageButtons");
+
+
+    /* FORMAT TANGGAL */
+
+    function formatDate(timestamp) {
+
+      if (!timestamp) return "Baru saja";
+
+      const date = timestamp.toDate();
+
+      return date.toLocaleString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+
+    /* MEMBUAT KARTU UCAPAN */
+
+    function makeWish(row, index) {
+
+      const li = document.createElement("li");
+
+      li.className = "wish enter";
+
+      li.style.setProperty("--d", index * 0.06 + "s");
+
+      const name = document.createElement("div");
+      name.className = "who";
+      name.textContent = row.name;
+
+      const message = document.createElement("div");
+      message.className = "txt";
+      message.textContent = row.message;
+
+      const date = document.createElement("div");
+      date.className = "when";
+      date.textContent = formatDate(row.created_at);
+
+      li.append(name, message, date);
+
+
+      /* TOMBOL HAPUS KHUSUS ADMIN */
+
+      if (isAdmin) {
+
+        const del = document.createElement("button");
+
+        del.type = "button";
+        del.className = "del";
+        del.textContent = "Hapus";
+
+        del.addEventListener("click", async () => {
+
+          if (!confirm("Hapus ucapan ini?")) return;
+
+          del.disabled = true;
+
+          try {
+
+            await deleteDoc(
+              doc(db, "wishes", row.id)
+            );
+
+            showWishMsg("Ucapan berhasil dihapus.", true);
+
+          } catch (error) {
+
+            console.error(error);
+            showWishMsg("Gagal menghapus ucapan.");
+            del.disabled = false;
+
+          }
+
         });
 
-    });
+        li.appendChild(del);
+      }
 
-    wishPageButtons.appendChild(button);
-  }
-
-  // Tombol halaman sebelumnya
-  addPageButton('‹', wishPage - 1, wishPage === 1);
-
-  // Nomor halaman
-  const pages = [...new Set([
-    1,
-    wishPage - 1,
-    wishPage,
-    wishPage + 1,
-    pageCount
-  ])]
-  .filter(p => p >= 1 && p <= pageCount)
-  .sort((a, b) => a - b);
-
-  pages.forEach((page, i) => {
-
-    if (i && page - pages[i - 1] > 1) {
-      const dots = document.createElement('span');
-      dots.className = 'page-ellipsis';
-      dots.textContent = '…';
-      wishPageButtons.appendChild(dots);
+      return li;
     }
 
-    addPageButton(
-      String(page),
-      page,
-      false,
-      page === wishPage
-    );
 
-  });
+    /* MENAMPILKAN UCAPAN PER HALAMAN */
 
-  // Tombol halaman selanjutnya
-  addPageButton(
-    '›',
-    wishPage + 1,
-    wishPage === pageCount
-  );
+    function renderWishes() {
 
-}
+      const total = wishRows.length;
 
-function renderWishPage(pageChanged = false) {
+      const pageCount = Math.max(
+        1, Math.ceil(total / WISH_PAGE_SIZE)
+      );
 
-  const pageCount = Math.max(
-    1, Math.ceil(total / WISH_PAGE_SIZE)
-  );
+      wishPage = Math.min(
+        Math.max(1, wishPage),
+        pageCount
+      );
 
-  wishPage = Math.min(
-    Math.max(1, wishPage),
-    pageCount
-  );
+      const start = (wishPage - 1) * WISH_PAGE_SIZE;
 
-  const offset = (wishPage - 1) * WISH_PAGE_SIZE;
+      const rows = wishRows.slice(
+        start,
+        start + WISH_PAGE_SIZE
+      );
 
-  const rows = wishRows.slice(
-    offset,
-    offset + WISH_PAGE_SIZE
-  );
+      feed.replaceChildren();
 
-  const old = new Map();
+      rows.forEach((row, index) => {
 
-  if (!pageChanged) {
-    els.forEach((el, k) => {
-      old.set(k, el.getBoundingClientRect().top);
-    });
-  }
+        feed.appendChild(makeWish(row, index));
 
-  const seen = new Set(
-    rows.map(r => r.__backendId)
-  );
+      });
 
-  els.forEach((el, k) => {
-    if (!seen.has(k)) {
-      el.remove();
-      els.delete(k);
-    }
-  });
+      cnt.textContent = total;
 
-  const fresh = [];
+      empty.textContent =
+        "Belum ada ucapan. Jadilah yang pertama!";
 
-  rows.forEach(r => {
-    if (!els.has(r.__backendId)) {
-      const el = makeWish(r);
-      els.set(r.__backendId, el);
-      fresh.push(el);
-    }
-  });
+      empty.style.display = total ? "none" : "block";
 
-  rows.forEach(r => {
-    feed.appendChild(els.get(r.__backendId));
-  });
+      pagination.hidden = pageCount <= 1;
 
-  fresh.forEach((el, j) => {
+      pageSummary.textContent = total
+        ? `Menampilkan ${start + 1}–${Math.min(
+            start + WISH_PAGE_SIZE, total
+          )} dari ${total} ucapan`
+        : "";
 
-    el.style.setProperty('--d', (j * .08) + 's');
+      pageButtons.replaceChildren();
 
-    el.classList.add(
-      first || pageChanged ? 'enter' : 'fresh'
-    );
 
-  });
+      /* TOMBOL HALAMAN */
 
-  els.forEach((el, k) => {
+      function addButton(label, page, disabled, current = false) {
 
-    if (!old.has(k)) return;
+        const button = document.createElement("button");
 
-    const dy = old.get(k) -
-      el.getBoundingClientRect().top;
+        button.type = "button";
+        button.textContent = label;
+        button.disabled = disabled;
 
-    if (Math.abs(dy) > 1 &&
-        typeof el.animate === 'function') {
-
-      el.animate(
-        [
-          { transform: `translateY(${dy}px)` },
-          { transform: 'none' }
-        ],
-        {
-          duration: 650,
-          easing: 'cubic-bezier(.2,.7,.2,1)'
+        if (current) {
+          button.setAttribute("aria-current", "page");
         }
+
+        button.addEventListener("click", () => {
+
+          wishPage = page;
+
+          renderWishes();
+
+          document.querySelector(".feedhead")
+            .scrollIntoView({
+              behavior: "smooth",
+              block: "start"
+            });
+
+        });
+
+        pageButtons.appendChild(button);
+      }
+
+
+      addButton("‹", wishPage - 1, wishPage === 1);
+
+      const pages = [...new Set([
+        1,
+        wishPage - 1,
+        wishPage,
+        wishPage + 1,
+        pageCount
+      ])]
+      .filter(p => p >= 1 && p <= pageCount)
+      .sort((a, b) => a - b);
+
+      pages.forEach((page, index) => {
+
+        if (index && page - pages[index - 1] > 1) {
+          const dots = document.createElement("span");
+          dots.textContent = "…";
+          pageButtons.appendChild(dots);
+        }
+
+        addButton(
+          String(page),
+          page,
+          false,
+          wishPage === page
+        );
+
+      });
+
+      addButton(
+        "›",
+        wishPage + 1,
+        wishPage === pageCount
       );
 
     }
 
-  });
 
-  cnt.textContent = total;
+    /* MEMBACA UCAPAN SECARA REAL-TIME */
 
-  empty.style.display = total ? 'none' : 'block';
+    const wishesQuery = query(
+      wishesRef,
+      orderBy("created_at", "desc")
+    );
 
-  renderWishPagination();
+    empty.textContent = "Memuat ucapan...";
 
-  first = false;
-}
+    onSnapshot(wishesQuery, snapshot => {
 
-function renderWishes(data) {
+      wishRows = snapshot.docs.map(item => ({
+        ...item.data({ serverTimestamps: "estimate" }),
+        id: item.id
+      }));
 
-  wishRows = [...data].sort((x, y) =>
-    (y.created_at || '').localeCompare(
-      x.created_at || ''
-    )
-  );
+      renderWishes();
 
-  recs.clear();
+    }, error => {
 
-  wishRows.forEach(r => {
-    recs.set(r.__backendId, r);
-  });
+      console.error(error);
 
-  total = wishRows.length;
+      empty.textContent = "Gagal memuat ucapan.";
 
-  renderWishPage();
-}
+      showWishMsg(
+        "Periksa koneksi internet atau pengaturan Firebase."
+      );
 
-    const wishMsg = document.getElementById('msg');
-    function showWishMsg(t, ok) { wishMsg.textContent = t; wishMsg.className = 'msg' + (ok ? ' ok' : ''); }
-    window.dataSdk.init({ onDataChanged: renderWishes }).then(result => {
-      if (!result.isOk) showWishMsg('Gagal memuat ucapan.');
     });
-    document.getElementById('f').addEventListener('submit', async event => {
-      event.preventDefault();
-      const n = document.getElementById('n'), m = document.getElementById('m'), b = document.getElementById('b');
-      const name = n.value.trim(), message = m.value.trim();
-      if (!name || !message) return;
-      if (total >= 999) { showWishMsg('Papan sudah penuh (999 ucapan).'); return; }
-      b.disabled = true; b.textContent = 'Mengirim...'; showWishMsg('');
-      const result = await window.dataSdk.create({ name, message, created_at: new Date().toISOString() });
-      b.disabled = false; b.textContent = 'Kirim Ucapan';
-if (result.isOk) {
-  n.value = '';
-  m.value = '';
 
-  wishPage = 1;
-  renderWishPage(true);
 
-  showWishMsg(
-    'Terima kasih! Ucapanmu sudah terkirim.',
-    true
-  );
-}      else showWishMsg('Gagal mengirim, coba lagi.');
-    });
-    (function guestbookAdmin() {
-      const PW = '890', wrap = document.querySelector('.wishbook'), ab = document.getElementById('ab');
-      const ap = document.getElementById('ap'), am = document.getElementById('am'), ao = document.getElementById('ao');
-      function toggleAdmin(value) {
-        wrap.classList.toggle('isadmin', value);
-        ao.style.display = value ? 'block' : 'none';
-        ab.style.display = 'none'; am.textContent = '';
-      }
-      document.getElementById('al').addEventListener('click', () => {
-        ab.style.display = ab.style.display === 'flex' ? 'none' : 'flex'; ap.focus();
+    /* KIRIM UCAPAN KE FIRESTORE */
+
+    document.getElementById("f")
+      .addEventListener("submit", async event => {
+
+        event.preventDefault();
+
+        const n = document.getElementById("n");
+        const m = document.getElementById("m");
+        const b = document.getElementById("b");
+
+        const name = n.value.trim();
+        const message = m.value.trim();
+
+        if (!name || !message || b.disabled) return;
+
+        if (name.length > 60 || message.length > 500) {
+          showWishMsg("Nama atau ucapan terlalu panjang.");
+          return;
+        }
+
+        b.disabled = true;
+        b.textContent = "Mengirim...";
+
+        showWishMsg("");
+
+        try {
+
+          await auth.authStateReady();
+
+          if (!auth.currentUser) {
+
+            await signInAnonymously(auth);
+
+          }
+
+          await addDoc(wishesRef, {
+
+            name: name,
+            message: message,
+            created_at: serverTimestamp()
+
+          });
+
+          n.value = "";
+          m.value = "";
+
+          wishPage = 1;
+
+          renderWishes();
+
+          showWishMsg(
+            "Terima kasih! Ucapanmu sudah terkirim.",
+            true
+          );
+
+        } catch (error) {
+
+          console.error("Gagal mengirim:", error);
+
+          showWishMsg(
+            "Gagal mengirim ucapan. Silakan coba lagi."
+          );
+
+        } finally {
+
+          b.disabled = false;
+          b.textContent = "Kirim Ucapan";
+
+        }
+
       });
-      function login() {
-        if (ap.value === PW) { ap.value = ''; toggleAdmin(true); }
-        else am.textContent = 'Kata sandi salah.';
+
+
+    /* LOGIN ADMIN FIREBASE */
+
+    const ab = document.getElementById("ab");
+    const ae = document.getElementById("ae");
+    const ap = document.getElementById("ap");
+    const am = document.getElementById("am");
+    const ao = document.getElementById("ao");
+    const ag = document.getElementById("ag");
+
+    onAuthStateChanged(auth, user => {
+
+      isAdmin = Boolean(
+        user && user.uid === ADMIN_UID
+      );
+
+      wrap.classList.toggle("isadmin", isAdmin);
+
+      ao.style.display = isAdmin ? "block" : "none";
+
+      if (isAdmin) {
+        ab.style.display = "none";
+        am.textContent = "";
       }
-      document.getElementById('ag').addEventListener('click', login);
-      ap.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); login(); } });
-      document.getElementById('ax').addEventListener('click', () => toggleAdmin(false));
-      if (location.hash === '#admin') ab.style.display = 'flex';
-    })();
+
+      renderWishes();
+
+    });
+
+
+    /* MEMBUKA FORM LOGIN ADMIN */
+
+    document.getElementById("al")
+      .addEventListener("click", () => {
+
+        ab.style.display =
+          ab.style.display === "flex" ? "none" : "flex";
+
+        ae.focus();
+
+      });
+
+
+    /* PROSES LOGIN */
+
+    async function loginAdmin() {
+
+      const email = ae.value.trim();
+      const password = ap.value;
+
+      if (!email || !password) {
+
+        am.textContent = "Isi email dan kata sandi.";
+
+        return;
+      }
+
+      if (ag.disabled) return;
+
+      ag.disabled = true;
+      am.textContent = "Memeriksa akun...";
+
+      try {
+
+        await auth.authStateReady();
+
+        const result =
+          await signInWithEmailAndPassword(
+            auth, email, password
+          );
+
+        if (result.user.uid !== ADMIN_UID) {
+
+          await signOut(auth);
+
+          am.textContent = "Akun ini bukan admin.";
+
+          return;
+        }
+
+        ap.value = "";
+        am.textContent = "";
+
+      } catch (error) {
+
+        console.error(error);
+
+        am.textContent =
+          "Login gagal. Periksa email dan kata sandi.";
+
+      } finally {
+
+        ag.disabled = false;
+
+      }
+
+    }
+
+    ag.addEventListener("click", loginAdmin);
+
+    ap.addEventListener("keydown", event => {
+
+      if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        loginAdmin();
+
+      }
+
+    });
+
+
+    /* LOGOUT ADMIN */
+
+    document.getElementById("ax")
+      .addEventListener("click", async () => {
+
+        try {
+
+          await signOut(auth);
+
+          ab.style.display = "none";
+
+        } catch (error) {
+
+          console.error(error);
+          am.textContent = "Gagal keluar. Coba lagi.";
+
+        }
+
+      });
+
   </script>
+
 </body>
 </html>
