@@ -264,6 +264,7 @@
   mix-blend-mode: normal;
   filter: none;
   scale: 1.35;
+  translate: 5% 0;
 }
 
     .person h3 { margin: 2px 0 4px; color: var(--wine); font: clamp(30px, 7vw, 39px)/1 var(--script); font-weight: 400; }
@@ -276,15 +277,16 @@
     .time-box strong { display: block; font: 38px/1 var(--serif); font-weight: 500; letter-spacing: .03em; }
     .time-box span { display: block; margin-top: 6px; color: var(--muted); font: 9px var(--sans); letter-spacing: .12em; text-transform: uppercase; }
     .event-card {
-      position: relative;
-      min-height: 300px;
-      display: grid;
-      place-items: center;
-      margin: 16px auto;
-      padding: 46px 35px;
-      background: url("assets/event-plaque.webp") center / 100% 100% no-repeat;
-      color: #fff5e6;
-    }
+  position: relative;
+  width: 85%;
+  min-height: 220px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto;
+  padding: 30px 25px;
+  background: url("assets/event-plaque.webp") center / 100% 100% no-repeat;
+  color: #fff5e6;
+}
     .event-card h3 { margin: 0 0 8px; color: #e9c77e; font: 42px/1 var(--script); font-weight: 400; }
     .event-card p { margin: 3px 0; font-size: 15px; line-height: 1.32; }
     .event-card .event-label { margin-top: 10px; color: #e9c77e; font-weight: 700; }
@@ -292,7 +294,13 @@
     .joglo { display: block; width: 95%; max-width: 430px; margin: 0 auto 8px; object-fit: contain; }
     .address { max-width: 390px; margin: 0 auto 16px; font-size: 15px; line-height: 1.45; }
     .map-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--wine); border-radius: 30px; padding: 9px 17px; color: #fff8ed; background: var(--wine); font: 11px var(--sans); letter-spacing: .04em; text-decoration: none; }
-    .map-link img { width: 25px; height: 25px; object-fit: contain; }
+.map-link img {
+  width: 25px;
+  height: 25px;
+  max-width: 25px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
     .story-section { padding-top: 34px; }
     .story-heading-art { width: 88%; max-height: 70px; object-fit: contain; margin: 0 auto 16px; display: block; }
     .story-card {
@@ -397,7 +405,10 @@
     }
     @media (max-width: 390px) {
       .section { padding-left: 18px; padding-right: 18px; }
-      .event-card { padding: 42px 27px; min-height: 285px; }
+      .event-card {
+  padding: 25px 20px;
+  min-height: 50px;
+}
       .story-card { padding: 34px 25px; }
       .story-card.long { padding: 44px 29px; }
       .gallery-item img { height: 135px; }
@@ -562,9 +573,35 @@
   max-width: 420px;
 }
 
+
+/* Pengaturan nama pengantin */
 .person h3 {
   margin: 0 0 3px;
+  position: relative;
 }
+
+/* Posisi tulisan pengantin wanita */
+.person:first-child h3 {
+  margin-top: -65px;
+}
+
+/* Posisi tulisan pengantin pria */
+.person:last-child h3 {
+  margin-top: -20px;
+}
+
+/* Keterangan nama orang tua */
+.person p {
+  margin: 0 auto;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Jarak simbol & */
+.ampersand {
+  margin: 10px auto;
+}
+
 
 .person p {
   font-size: 13px;
@@ -658,7 +695,7 @@
 .section.intro-section {
   position: relative;
   padding: 10px 22px 12px !important;
-  margin-top: -25px;
+  margin-top: -160px;
   text-align: center;
   overflow: visible;
 }
@@ -692,17 +729,17 @@
 
 /* Ornamen kiri */
 .intro-section .floral.left {
-  left: -7px;
-  top: 10px;
-  width: 75px;
+  left: 50px;
+  top: -25px;
+  width: 120px;
 }
 
 /* Ornamen kanan bawah */
 .intro-section .floral.right {
-  right: -3px;
-  bottom: 20px;
-  width: 78px;
-  transform: scaleX(-1) rotate(-15deg) !important;
+  right: 30px;
+  bottom: 90px;
+  width: 120px;
+  transform: scaleX(-1) rotate(90deg) !important;
   animation: none !important;
 }
 
@@ -710,7 +747,152 @@
 .intro-section .divider-art {
   width: 90%;
   max-height: 60px;
-  margin: 6px auto 0;
+  margin: 50px auto 0;
+}
+
+/* ORNAMEN CLOUD BATIK */
+.cloud-batik {
+  display: block;
+  width: calc(100% + 48px);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  margin: 10px -24px 0;
+}
+
+@media (max-width: 390px) {
+  .cloud-batik {
+    width: calc(100% + 36px);
+    margin-left: -18px;
+    margin-right: -18px;
+  }
+}
+
+/* PEMBATAS BATIK SEBELUM SAVE THE DATE */
+
+/* MENYAMAKAN SELURUH PEMBATAS BATIK */
+img[src="assets/footer-batik.webp"] {
+  display: block;
+  position: relative;
+  width: min(100vw, 560px);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  left: 50%;
+  translate: -50% 0;
+  margin: 8px 0 0;
+  scale: 1;
+}
+
+/* PEMBATAS BATIK SEBELUM OUR GALLERY */
+.gallery-header-batik {
+  display: block;
+  position: relative;
+  width: min(100vw, 560px);
+  max-width: none;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  left: 50%;
+  translate: -50% 0;
+  margin: 0 0 5px;
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Posisi judul Our Gallery */
+.gallery-title-wrap .section-title {
+  margin-top: -60px;
+  position: relative;
+}
+/* BUNGA KANAN BAWAH WEDDING GIFT */
+.gift-section .floral.right {
+  right: -20px;
+  bottom: 20px;
+  width: 110px;
+  max-height: none;
+  transform: scaleX(-1) rotate(90deg);
+  animation: none;
+  z-index: 3;
+}
+
+/* ELEMEN KALENDER PERNIKAHAN */
+.calendar-art {
+  display: block;
+  position: relative;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto -50px;
+  animation: gentleFloat 6s ease-in-out infinite;
+}
+
+/* Tombol Google Maps Lokasi */
+.venue .map-link {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Mencegah ikon Maps membesar */
+.venue img[src="assets/map-icon.webp"] {
+  width: 25px;
+  height: 25px;
+  max-width: 25px;
+  object-fit: contain;
+}
+
+
+/* PAGINATION UCAPAN */
+.wish-pagination {
+  margin-top: 16px;
+  text-align: center;
+}
+
+.wish-pagination .page-summary {
+  margin: 0 0 9px;
+  color: var(--muted);
+  font: 10px/1.5 var(--sans);
+}
+
+.wish-pagination .page-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.wishbook .wish-pagination button {
+  width: auto;
+  min-width: 32px;
+  min-height: 34px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  border: 1px solid var(--wine);
+  color: var(--wine);
+  background: transparent;
+  font: 11px var(--sans);
+}
+
+.wishbook .wish-pagination button[aria-current="page"],
+.wishbook .wish-pagination button:not(:disabled):hover {
+  color: #fff8ed;
+  background: var(--wine);
+}
+
+.wishbook .wish-pagination button:disabled {
+  opacity: .35;
+  cursor: default;
+}
+
+.wish-pagination .page-ellipsis {
+  color: var(--muted);
+  font: 11px var(--sans);
 }
 
   </style>
@@ -773,8 +955,7 @@
           <p>Putra ke-1 Bapak Tursina &amp; Ibu Tarini (Alm.)</p>
         </article>
       </div>
-      <img class="divider-art" src="assets/footer-batik.webp" alt="" aria-hidden="true">
-    </section>
+<img class="divider-art couple-divider" src="assets/footer-batik.webp" alt="" aria-hidden="true">    </section>
 
     <section class="section save-date reveal">
       <h2 class="section-title">Save the Date</h2>
@@ -784,6 +965,9 @@
         <div class="time-box"><strong id="minutes">00</strong><span>Minutes</span></div>
         <div class="time-box"><strong id="seconds">00</strong><span>Seconds</span></div>
       </div>
+
+      <img class="calendar-art" src="assets/The date.png" alt="Kalender pernikahan" loading="lazy">
+
       <article class="event-card">
         <div>
           <h3>Akad Nikah</h3>
@@ -803,15 +987,28 @@
       </article>
     </section>
 
-    <section class="section venue reveal">
-      <img class="joglo" src="assets/joglo.webp" alt="Ilustrasi rumah joglo" loading="lazy">
-      <h2 class="section-title">Lokasi Acara</h2>
-      <p class="address">Kediaman mempelai wanita<br>Jl. Kisangling, Dusun 2 (Tengah), Desa Gegesik Kulon, Kecamatan Gegesik, Kabupaten Cirebon, Jawa Barat.</p>
-      <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Kediaman+mempelai+wanita+Jl.+Kisangling+Dusun+2+Desa+Gegesik+Kulon+Kecamatan+Gegesik+Kabupaten+Cirebon+Jawa+Barat" target="_blank" rel="noopener">
-        <img src="assets/map-icon.webp" alt=""> Google Maps Lokasi
-      </a>
-      <img class="divider-art" src="assets/cloud-batik-1.webp" alt="" aria-hidden="true">
-    </section>
+
+<section class="section venue reveal">
+  <img class="joglo" src="assets/joglo.webp" alt="Ilustrasi rumah joglo" loading="lazy">
+
+  <h2 class="section-title">Lokasi Acara</h2>
+
+  <p class="address">
+    Kediaman mempelai wanita<br>
+    Jl. Kisangling, Dusun 2 (Tengah), Desa Gegesik Kulon,
+    Kecamatan Gegesik, Kabupaten Cirebon, Jawa Barat.
+  </p>
+
+  <a class="map-link"
+     href="https://maps.app.goo.gl/TY3YA8ix1jtSz8XJ7?g_st=iw"
+     target="_blank"
+     rel="noopener noreferrer">
+    <img src="assets/map-icon.webp" alt="">
+    Google Maps Lokasi
+  </a>
+
+  <img class="divider-art cloud-batik" src="assets/cloud-batik.png" alt="" aria-hidden="true">
+</section>
 
     <section class="section story-section reveal">
       <h2 class="section-title">Our Love Story</h2>
@@ -828,14 +1025,14 @@
         <h3>Janji Setia</h3>
         <p>Dan kini, setelah melalui waktu, doa, dan restu, kami yakin bahwa pertemuan ini bukan kebetulan. Ini adalah jawaban dari doa-doa yang kami langitkan diam-diam. Dengan memohon ridho Allah SWT, kami memutuskan untuk menyempurnakan separuh agama, dan melangkah bersama dalam satu tujuan: ibadah terpanjang, yaitu pernikahan.<br><br>Kami memohon do'a untuk keberkahan pernikahan kami dan berharap kehadiran Anda di acara akad dan resepsi pernikahan kami. Terima kasih.</p>
       </article>
-      <img class="divider-art" src="assets/cloud-batik-2.webp" alt="" aria-hidden="true">
+      <img class="divider-art cloud-batik" src="assets/cloud-batik.png" alt="" aria-hidden="true">
     </section>
 
     <section class="section gallery-section reveal">
-      <div class="gallery-title-wrap">
-        <img class="gunungan" src="assets/gunungan.webp" alt="" aria-hidden="true" loading="lazy">
-        <h2 class="section-title">Our Gallery</h2>
-      </div>
+     <div class="gallery-title-wrap">
+  <img class="gallery-header-batik" src="assets/header-batik.webp" alt="" aria-hidden="true" loading="lazy">
+  <h2 class="section-title">Our Gallery</h2>
+</div>
       <button class="gallery-item gallery-feature" type="button" data-full="assets/gallery-01.webp" aria-label="Lihat foto galeri 1">
         <img src="assets/gallery-01.webp" alt="Galeri foto prewedding 1" loading="lazy">
       </button>
@@ -896,8 +1093,22 @@
             <span class="count"><span class="dot"></span><span id="c">0</span> ucapan</span>
           </div>
           <div class="admon" id="ao">Mode admin aktif <button id="ax" type="button">Keluar</button></div>
-          <ul id="feed"></ul>
-          <div class="empty" id="empty">Belum ada ucapan. Jadilah yang pertama!</div>
+
+<ul id="feed"></ul>
+
+<div class="empty" id="empty">
+  Belum ada ucapan. Jadilah yang pertama!
+</div>
+
+<nav class="wish-pagination" id="wishPagination"
+     aria-label="Halaman ucapan" hidden>
+
+  <p class="page-summary" id="wishPageSummary"
+     aria-live="polite"></p>
+
+  <div class="page-buttons" id="wishPageButtons"></div>
+
+</nav>
         </section>
         <div class="adm">
           <a id="al" href="javascript:void(0)">Admin</a>
@@ -1136,26 +1347,217 @@ if ('IntersectionObserver' in window) {
       li.append(a, b, c, d);
       return li;
     }
-    function renderWishes(data) {
-      const rows = [...data].sort((x,y) => (y.created_at || '').localeCompare(x.created_at || ''));
-      rows.forEach(r => recs.set(r.__backendId, r));
-      const old = new Map();
-      els.forEach((el,k) => old.set(k, el.getBoundingClientRect().top));
-      const seen = new Set(rows.map(r => r.__backendId));
-      els.forEach((el,k) => { if (!seen.has(k)) { el.remove(); els.delete(k); } });
-      const fresh = [];
-      rows.forEach(r => { if (!els.has(r.__backendId)) { const el = makeWish(r); els.set(r.__backendId, el); fresh.push(el); } });
-      rows.forEach(r => feed.appendChild(els.get(r.__backendId)));
-      fresh.forEach((el,j) => { el.style.setProperty('--d', (j * .12) + 's'); el.classList.add(first ? 'enter' : 'fresh'); });
-      els.forEach((el,k) => {
-        if (!old.has(k)) return;
-        const dy = old.get(k) - el.getBoundingClientRect().top;
-        if (Math.abs(dy) > 1) el.animate([{ transform:`translateY(${dy}px)` }, { transform:'none' }], { duration:650, easing:'cubic-bezier(.2,.7,.2,1)' });
-      });
-      total = rows.length; cnt.textContent = total;
-      empty.style.display = total ? 'none' : 'block';
-      first = false;
+    
+// PENGATURAN PAGINATION UCAPAN
+
+const WISH_PAGE_SIZE = 5;
+
+let wishRows = [];
+let wishPage = 1;
+
+const wishPagination = document.getElementById('wishPagination');
+const wishPageSummary = document.getElementById('wishPageSummary');
+const wishPageButtons = document.getElementById('wishPageButtons');
+
+function renderWishPagination() {
+
+  const pageCount = Math.max(
+    1, Math.ceil(total / WISH_PAGE_SIZE)
+  );
+
+  wishPagination.hidden = pageCount <= 1;
+
+  wishPageSummary.textContent = total
+    ? `Menampilkan ${(wishPage - 1) * WISH_PAGE_SIZE + 1}–${Math.min(wishPage * WISH_PAGE_SIZE, total)} dari ${total} ucapan`
+    : '';
+
+  wishPageButtons.replaceChildren();
+
+  if (pageCount <= 1) return;
+
+  function addPageButton(label, page, disabled, current = false) {
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.textContent = label;
+    button.disabled = disabled;
+
+    if (current) {
+      button.setAttribute('aria-current', 'page');
     }
+
+    button.addEventListener('click', () => {
+
+      wishPage = page;
+      renderWishPage(true);
+
+      document.querySelector('.wishbook-feed .feedhead')
+        .scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+
+    });
+
+    wishPageButtons.appendChild(button);
+  }
+
+  // Tombol halaman sebelumnya
+  addPageButton('‹', wishPage - 1, wishPage === 1);
+
+  // Nomor halaman
+  const pages = [...new Set([
+    1,
+    wishPage - 1,
+    wishPage,
+    wishPage + 1,
+    pageCount
+  ])]
+  .filter(p => p >= 1 && p <= pageCount)
+  .sort((a, b) => a - b);
+
+  pages.forEach((page, i) => {
+
+    if (i && page - pages[i - 1] > 1) {
+      const dots = document.createElement('span');
+      dots.className = 'page-ellipsis';
+      dots.textContent = '…';
+      wishPageButtons.appendChild(dots);
+    }
+
+    addPageButton(
+      String(page),
+      page,
+      false,
+      page === wishPage
+    );
+
+  });
+
+  // Tombol halaman selanjutnya
+  addPageButton(
+    '›',
+    wishPage + 1,
+    wishPage === pageCount
+  );
+
+}
+
+function renderWishPage(pageChanged = false) {
+
+  const pageCount = Math.max(
+    1, Math.ceil(total / WISH_PAGE_SIZE)
+  );
+
+  wishPage = Math.min(
+    Math.max(1, wishPage),
+    pageCount
+  );
+
+  const offset = (wishPage - 1) * WISH_PAGE_SIZE;
+
+  const rows = wishRows.slice(
+    offset,
+    offset + WISH_PAGE_SIZE
+  );
+
+  const old = new Map();
+
+  if (!pageChanged) {
+    els.forEach((el, k) => {
+      old.set(k, el.getBoundingClientRect().top);
+    });
+  }
+
+  const seen = new Set(
+    rows.map(r => r.__backendId)
+  );
+
+  els.forEach((el, k) => {
+    if (!seen.has(k)) {
+      el.remove();
+      els.delete(k);
+    }
+  });
+
+  const fresh = [];
+
+  rows.forEach(r => {
+    if (!els.has(r.__backendId)) {
+      const el = makeWish(r);
+      els.set(r.__backendId, el);
+      fresh.push(el);
+    }
+  });
+
+  rows.forEach(r => {
+    feed.appendChild(els.get(r.__backendId));
+  });
+
+  fresh.forEach((el, j) => {
+
+    el.style.setProperty('--d', (j * .08) + 's');
+
+    el.classList.add(
+      first || pageChanged ? 'enter' : 'fresh'
+    );
+
+  });
+
+  els.forEach((el, k) => {
+
+    if (!old.has(k)) return;
+
+    const dy = old.get(k) -
+      el.getBoundingClientRect().top;
+
+    if (Math.abs(dy) > 1 &&
+        typeof el.animate === 'function') {
+
+      el.animate(
+        [
+          { transform: `translateY(${dy}px)` },
+          { transform: 'none' }
+        ],
+        {
+          duration: 650,
+          easing: 'cubic-bezier(.2,.7,.2,1)'
+        }
+      );
+
+    }
+
+  });
+
+  cnt.textContent = total;
+
+  empty.style.display = total ? 'none' : 'block';
+
+  renderWishPagination();
+
+  first = false;
+}
+
+function renderWishes(data) {
+
+  wishRows = [...data].sort((x, y) =>
+    (y.created_at || '').localeCompare(
+      x.created_at || ''
+    )
+  );
+
+  recs.clear();
+
+  wishRows.forEach(r => {
+    recs.set(r.__backendId, r);
+  });
+
+  total = wishRows.length;
+
+  renderWishPage();
+}
+
     const wishMsg = document.getElementById('msg');
     function showWishMsg(t, ok) { wishMsg.textContent = t; wishMsg.className = 'msg' + (ok ? ' ok' : ''); }
     window.dataSdk.init({ onDataChanged: renderWishes }).then(result => {
@@ -1170,8 +1572,18 @@ if ('IntersectionObserver' in window) {
       b.disabled = true; b.textContent = 'Mengirim...'; showWishMsg('');
       const result = await window.dataSdk.create({ name, message, created_at: new Date().toISOString() });
       b.disabled = false; b.textContent = 'Kirim Ucapan';
-      if (result.isOk) { n.value = ''; m.value = ''; showWishMsg('Terima kasih! Ucapanmu sudah terkirim.', true); }
-      else showWishMsg('Gagal mengirim, coba lagi.');
+if (result.isOk) {
+  n.value = '';
+  m.value = '';
+
+  wishPage = 1;
+  renderWishPage(true);
+
+  showWishMsg(
+    'Terima kasih! Ucapanmu sudah terkirim.',
+    true
+  );
+}      else showWishMsg('Gagal mengirim, coba lagi.');
     });
     (function guestbookAdmin() {
       const PW = '890', wrap = document.querySelector('.wishbook'), ab = document.getElementById('ab');
