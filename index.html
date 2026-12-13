@@ -521,10 +521,10 @@
 
 /* BATIK MERAH KANAN BAWAH */
 .intro-section .floral.right {
-  right: -2px;
-  bottom: 30px;
-  transform: scaleX(-1) rotate(-90deg);
-  animation: none;
+  right: 5px;
+  top: -15px;
+  bottom: auto;
+  width: clamp(65px, 22vw, 100px);
 }
 
 /* Ornamen pembatas bawah */
@@ -1454,9 +1454,8 @@ img[src="assets/footer-batik.webp"] {
           <a id="al" href="javascript:void(0)">Admin</a>
           
 <div class="admbox" id="ab">
-  <input id="ae" type="email"
-         placeholder="Email admin"
-         autocomplete="username">
+<input id="ae" type="hidden"
+       value="septiyanti.08@upi.edu">
 
   <input id="ap" type="password"
          placeholder="Kata sandi"
@@ -2083,7 +2082,7 @@ if ('IntersectionObserver' in window) {
         ab.style.display =
           ab.style.display === "flex" ? "none" : "flex";
 
-        ae.focus();
+        ap.focus();
 
       });
 
@@ -2095,12 +2094,12 @@ if ('IntersectionObserver' in window) {
       const email = ae.value.trim();
       const password = ap.value;
 
-      if (!email || !password) {
+      if (!password) {
 
-        am.textContent = "Isi email dan kata sandi.";
+  am.textContent = "Masukkan kata sandi.";
 
-        return;
-      }
+  return;
+}
 
       if (ag.disabled) return;
 
@@ -2132,8 +2131,7 @@ if ('IntersectionObserver' in window) {
 
         console.error(error);
 
-        am.textContent =
-          "Login gagal. Periksa email dan kata sandi.";
+ am.textContent = "Login gagal. Periksa kata sandi.";
 
       } finally {
 
