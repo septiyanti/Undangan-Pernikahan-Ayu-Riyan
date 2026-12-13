@@ -1299,6 +1299,43 @@ img[src="assets/footer-batik.webp"] {
   }
 
 }
+
+/* PENYESUAIAN FOTO PENGANTIN DI HP */
+@media (max-width: 600px) {
+
+  .couple-grid {
+    width: 100%;
+    justify-items: center;
+  }
+
+  .couple-grid .person {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  /* FOTO PENGANTIN WANITA */
+  .couple-grid .person img {
+    display: block;
+    width: 100%;
+    max-width: 340px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+  }
+
+  /* FOTO PENGANTIN PRIA */
+  .couple-grid .person img.groom-photo {
+    width: 100%;
+    max-width: 340px;
+    margin: 0 auto;
+    scale: 1.35;
+    translate: 0 0;
+    transform-origin: center center;
+  }
+
+}
   </style>
 
   <script>document.documentElement.classList.add('js');</script>
